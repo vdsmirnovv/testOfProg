@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Contact Form</title>
+  <style>
+    body { font-family: -apple-system, Arial, sans-serif; padding: 24px; }
+    .row { margin-bottom: 12px; }
+    label { display:block; margin-bottom: 6px; }
+    input, textarea { width: 360px; padding: 8px; }
+    button { padding: 10px 14px; cursor: pointer; }
+    #formResult { margin-top: 14px; font-weight: 600; }
+    .error { color: #b00020; }
+    .ok { color: #0a7b34; }
+  </style>
+</head>
+<body>
+  <h1>Контактная форма</h1>
+
+  <form id="contactForm" novalidate>
+    <div class="row">
+      <label for="name">Имя (обязательно)</label>
+      <input id="name" name="name" type="text" required />
+    </div>
+
+    <div class="row">
+      <label for="email">Email (обязательно)</label>
+      <input id="email" name="email" type="email" required />
+    </div>
+
+    <div class="row">
+      <label for="message">Сообщение (обязательно)</label>
+      <textarea id="message" name="message" rows="4" required></textarea>
+    </div>
+
+    <button type="submit">Отправить</button>
+  </form>
+
+  <div id="formResult"></div>
+
+  <script>
+    function isValidEmail(email) {
+      return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+    }
+
+    const form = document.getElementById("contactForm");
+    const res = document.getElementById("formResult");
+
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+
+      const name = document.getElementById("name").value.trim();
+      const email = document.getElementById("email").value.trim();
+      const message = document.getElementById("message").value.trim();
+
+      const errors = [];
+
+      if (!name) errors.push("Имя обязательно");
+      if (!email) errors.push("Email обязателен");
+      else if (!isValidEmail(email)) errors.push("Некорректный email");
+      if (!message) errors.push("Сообщение обязательно");
+
+      if (errors.length > 0) {
+        res.className = "error";
+        res.textContent = "Исправьте ошибки! " + errors.join(", ");
+      } else {
+        res.className = "ok";
+        res.textContent = "Форма успешно отправлена!";
+        form.reset();
+      }
+    });
+  </script>
+</body>
+</html>
